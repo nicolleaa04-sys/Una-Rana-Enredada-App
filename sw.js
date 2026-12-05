@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rana-v6';
+const CACHE_NAME = 'rana-v2026-12-05';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
