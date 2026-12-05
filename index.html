@@ -430,28 +430,48 @@
             </span>
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block font-bold mb-1 text-stone-600 dark:text-stone-300 text-[11px]">Altura (cm)</label>
-              <input type="number" id="est-altura" value="15" min="3" max="150" oninput="previsualizarEstimado()" class="w-full p-2 border dark:border-noche-border rounded-xl bg-white dark:bg-noche-card font-bold">
-            </div>
-            <div>
-              <label class="block font-bold mb-1 text-stone-600 dark:text-stone-300 text-[11px]">Nivel de detalle</label>
-              <select id="est-detalle" onchange="previsualizarEstimado()" class="w-full p-2 border dark:border-noche-border rounded-xl bg-white dark:bg-noche-card font-bold">
-                <option value="base">Base / Simple</option>
-                <option value="detallado">Detallado (+25%)</option>
-              </select>
-            </div>
-          </div>
+          <div class="space-y-2.5">
+  <div>
+    <label class="block font-bold mb-1 text-stone-600 dark:text-stone-300 text-[11px]">Categoría de Proyecto</label>
+    <select id="est-categoria" onchange="actualizarModoEstimadorCategoria()" class="w-full p-2 border dark:border-noche-border rounded-xl bg-white dark:bg-noche-card text-xs font-semibold">
+      <option value="amigurumi">Amigurumis / Muñecos y Llaveros (con relleno)</option>
+      <option value="accesorio">Accesorios y Piezas Pequeñas (gorritos, zapatitos, sin relleno)</option>
+      <option value="prenda">Bolsos y Prendas Grandes (tote bags, tops, cárdigans)</option>
+    </select>
+  </div>
 
-          <div>
-            <label class="block font-bold mb-1 text-stone-600 dark:text-stone-300 text-[11px]">Técnica / Grosor de hilo</label>
-            <select id="est-grosor" onchange="previsualizarEstimado()" class="w-full p-2 border dark:border-noche-border rounded-xl bg-white dark:bg-noche-card font-bold">
-              <option value="1hebra">1 hebra (Algodón estándar / 2.0 - 2.5 mm)</option>
-              <option value="doble">Doble hebra (2 cabos juntos / 3.5 - 4.0 mm)</option>
-              <option value="chenille">Felpa / Chenille (Grueso / 4.0 - 5.0 mm)</option>
-            </select>
-          </div>
+  <!-- Referencias rápidas (se muestra en Accesorios y Prendas/Bolsos) -->
+  <div id="est-presets-box" class="hidden flex flex-wrap gap-1.5">
+    <button type="button" onclick="aplicarPresetEstimador('zapatitos')" class="px-2 py-1 rounded-lg bg-morado/10 dark:bg-rana/15 text-morado dark:text-rana-light text-[10px] font-bold hover:opacity-80">👟 Zapatitos (~50g)</button>
+    <button type="button" onclick="aplicarPresetEstimador('gorrito')" class="px-2 py-1 rounded-lg bg-morado/10 dark:bg-rana/15 text-morado dark:text-rana-light text-[10px] font-bold hover:opacity-80">🧢 Gorrito (~95g)</button>
+    <button type="button" onclick="aplicarPresetEstimador('totebag')" class="px-2 py-1 rounded-lg bg-morado/10 dark:bg-rana/15 text-morado dark:text-rana-light text-[10px] font-bold hover:opacity-80">👜 Tote Bag (~260g)</button>
+    <button type="button" onclick="aplicarPresetEstimador('top')" class="px-2 py-1 rounded-lg bg-morado/10 dark:bg-rana/15 text-morado dark:text-rana-light text-[10px] font-bold hover:opacity-80">👚 Top (~150g)</button>
+    <button type="button" onclick="aplicarPresetEstimador('cardigan')" class="px-2 py-1 rounded-lg bg-morado/10 dark:bg-rana/15 text-morado dark:text-rana-light text-[10px] font-bold hover:opacity-80">🧥 Cárdigan (~520g)</button>
+  </div>
+
+  <div class="grid grid-cols-2 gap-2.5">
+    <div>
+      <label id="lbl-est-medida" class="block font-bold mb-1 text-stone-600 dark:text-stone-300 text-[11px]">Altura (cm)</label>
+      <input type="number" id="est-altura" value="15" min="3" max="1000" oninput="previsualizarEstimado()" class="w-full p-2 border dark:border-noche-border rounded-xl bg-white dark:bg-noche-card text-xs font-bold">
+    </div>
+    <div>
+      <label class="block font-bold mb-1 text-stone-600 dark:text-stone-300 text-[11px]">Nivel de detalle / punto</label>
+      <select id="est-detalle" onchange="previsualizarEstimado()" class="w-full p-2 border dark:border-noche-border rounded-xl bg-white dark:bg-noche-card text-xs font-semibold">
+        <option value="base">Base / Punto simple</option>
+        <option value="detallado">Detallado / Punto calado o puff (+25%)</option>
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label class="block font-bold mb-1 text-stone-600 dark:text-stone-300 text-[11px]">Técnica / Grosor de hilo</label>
+    <select id="est-grosor" onchange="previsualizarEstimado()" class="w-full p-2 border dark:border-noche-border rounded-xl bg-white dark:bg-noche-card text-xs font-semibold">
+      <option value="1hebra">1 hebra (Algodón estándar / 2.0 - 2.5 mm)</option>
+      <option value="doble">Doble hebra (2 cabos juntos / 3.5 - 4.0 mm)</option>
+      <option value="chenille">Felpa / Chenille (Grueso / 4.0 - 5.0 mm)</option>
+    </select>
+  </div>
+</div>
 
           <div class="flex items-center justify-between pt-1">
             <span id="est-preview-texto" class="text-[11px] font-semibold text-stone-600 dark:text-stone-300">
@@ -895,16 +915,19 @@
           <div>
             <label class="block text-xs font-bold mb-1">Categoría</label>
             <select id="p-categoria" class="w-full px-2.5 py-2 border dark:border-noche-border dark:bg-noche-bg rounded-xl text-xs outline-none">
-              <option value="Animalitos">Animalitos</option>
-              <option value="Llaveros">Llaveros</option>
-              <option value="Personajes">Personajes</option>
-              <option value="Festivos">Festivos</option>
-              <option value="Otros">Otros</option>
-            </select>
+          <option value="Amigurumis">Amigurumis / Muñecos</option>
+          <option value="Accesorios">Accesorios / Piezas Pequeñas</option>
+          <option value="Prendas y Bolsos">Bolsos y Prendas Grandes</option>
+          <option value="Animalitos">Animalitos</option>
+          <option value="Llaveros">Llaveros</option>
+          <option value="Personajes">Personajes</option>
+          <option value="Festivos">Festivos</option>
+          <option value="Otros">Otros</option>
+        </select>
           </div>
           <div>
             <label class="block text-xs font-bold mb-1">Tamaño</label>
-            <input type="text" id="p-tamano" placeholder="Ej. 15 cm" class="w-full px-2.5 py-2 border dark:border-noche-border dark:bg-noche-bg rounded-xl text-xs outline-none">
+           <input type="text" id="p-tamano" placeholder="Ej. 15 cm o 260g" class="w-full px-2.5 py-2 border dark:border-noche-border dark:bg-noche-bg rounded-xl text-xs outline-none">
           </div>
           <div>
             <label class="block text-xs font-bold mb-1">Crochet</label>
@@ -1653,7 +1676,7 @@ window.agregarItemAlSetPedido = () => {
   const customNom = document.getElementById('ped-custom-nombre').value.trim();
   const customPre = parseFloat(document.getElementById('ped-custom-precio').value) || 0;
 
-  let nombre = '', precioUnit = 0, costoInsumos = 0, proyectoId = '', horasUnit = 2, tamanoCm = 12; 
+  let nombre = '', precioUnit = 0, costoInsumos = 0, proyectoId = '', horasUnit = 2, tamanoCm = 12, materialesRec = '';
 
   if (customNom !== '') {
     nombre = customNom;
@@ -1669,6 +1692,7 @@ window.agregarItemAlSetPedido = () => {
     costoInsumos = proyReal ? (Number(proyReal.costo) || precioUnit * 0.25) : (parseFloat(opt.dataset.costo) || (precioUnit * 0.25));
     horasUnit = proyReal ? (Number(proyReal.horasEstimadas || proyReal.horas) || 2) : (parseFloat(opt.dataset.horas) || 2);
     tamanoCm = proyReal ? extraerAlturaCm(proyReal.tamano || 12) : extraerAlturaCm(opt.dataset.tamano || 12);
+    materialesRec = proyReal?.materiales || '';
   } else {
     alert("Selecciona un amigurumi del taller o escribe un diseño nuevo.");
     return;
@@ -1682,8 +1706,17 @@ window.agregarItemAlSetPedido = () => {
     costoInsumos,
     horasUnit,
     tamanoCm,
+    materiales: materialesRec,
     subtotal: cant * precioUnit
   });
+
+  if (materialesRec) {
+    const notasEl = document.getElementById('ped-notas');
+    if (notasEl) {
+      const lineaNueva = `${cant}x ${nombre}: ${materialesRec}`;
+      notasEl.value = notasEl.value.trim() ? `${notasEl.value.trim()} | ${lineaNueva}` : lineaNueva;
+    }
+  }
 
   if (sel) sel.value = '';
   document.getElementById('ped-custom-nombre').value = '';
@@ -1757,12 +1790,23 @@ window.calcularDesglosePackagingVolumen = (listaItems) => {
   let adhesivoHojas = 0;
   let volumenTotal = 0;
 
-  // 1. Envoltura interna y puntaje por cada ítem según altura en cm
+  // 1. Envoltura interna y puntaje por cada ítem según categoría o altura en cm
   listaItems.forEach(item => {
     const cant = Number(item.cantidad) || 1;
+    const catNorm = String(item.categoria || '').toLowerCase();
+    const nomNorm = String(item.nombre || '').toLowerCase();
     const h = extraerAlturaCm(item.tamanoCm ?? item.tamano ?? 12);
 
-    if (h <= 9) {
+    const esPrendaOBolso =
+      catNorm.includes('prenda') || catNorm.includes('bolso') || catNorm.includes('cartera') ||
+      nomNorm.includes('bolso') || nomNorm.includes('tote') || nomNorm.includes('cartera') ||
+      nomNorm.includes('cardigan') || nomNorm.includes('cárdigan') || nomNorm.includes('top') || nomNorm.includes('sueter');
+
+    if (esPrendaOBolso) {
+      sedaPliegos += 1.0 * cant;
+      adhesivoHojas += 0.0417 * cant; // 1 nenúfar
+      volumenTotal += 6 * cant; // Fuerza Kraft Grande / A4
+    } else if (h <= 9) {
       organzaUnid += 1 * cant;
       volumenTotal += 1 * cant;
     } else if (h <= 14.5) {
@@ -1779,7 +1823,7 @@ window.calcularDesglosePackagingVolumen = (listaItems) => {
       volumenTotal += 10 * cant;
     }
   });
-
+  
   // 2. Bolsa exterior y papelería según volumenTotal acumulado
   let kraftPeqUnid = 0;
   let kraftGraUnid = 0;
@@ -2045,7 +2089,11 @@ window.guardarPedido = async (e) => {
 window.renderizarPedidos = () => {
   // Actualizar las 4 tarjetas KPI superiores
   const urgentes = pedidos.filter(p => p.estado !== 'Entregado' && (calcularDiasRestantes(p.fechaEntrega) <= 1 || calcularScoreUrgencia(p) > 1.2)).length;
-  const enTejido = pedidos.filter(p => p.estado === 'En proceso' || p.estado === 'Por iniciar').length;
+  const enTejido = pedidos.filter(p =>
+    p.estado !== 'Entregado' &&
+    p.estado !== 'Listo para entrega' &&
+    p.estado !== 'Por iniciar'
+  ).length;
   const saldos = pedidos.filter(p => p.estado !== 'Entregado').reduce((acc, p) => acc + (Number(p.saldoPendiente) || 0), 0);
   const listos = pedidos.filter(p => p.estado === 'Listo para entrega').length;
 
@@ -2350,48 +2398,160 @@ window.seleccionarDiaCalendario = (fechaStr) => {
   `).join('');
 };
     // ==========================================
-    // DESCUENTO AUTOMÁTICO DE MATERIALES (RECETA)
-    // ==========================================
-    window.descontarInsumosDePedido = async (pedidoId) => {
-      const ped = pedidos.find(p => p.id === pedidoId);
-      if (!ped) return;
-      if (ped.insumosDescontados) {
-        alert('Los materiales de este pedido ya fueron descontados previamente.');
-        return;
+// PARSER INTELIGENTE DE RECETAS Y COSTO BASE
+// ==========================================
+window.parsearRecetaMateriales = (textoReceta) => {
+  if (!textoReceta || !Array.isArray(materiales) || materiales.length === 0) return [];
+
+  const normalizar = (s) => String(s || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  const partes = textoReceta.split(/[,|\n;]+/).map(p => p.trim()).filter(Boolean);
+  const resultados = [];
+
+  for (const parte of partes) {
+    const pNorm = normalizar(parte);
+    // Detectar cantidad y unidad si existen (ej: "18g hilo", "2 ojos 8mm", "1 llavero", "ojos 8mm")
+    const matchGramo = pNorm.match(/(\d+(?:[.,]\d+)?)\s*(g|gr|gramos|kg)\b/);
+    const matchCantInicio = pNorm.match(/^(\d+(?:[.,]\d+)?)\s*(?:x|unid|pares|par)?\s+/);
+
+    let cantidad = 1;
+    let enGramos = false;
+    let enKg = false;
+
+    if (matchGramo) {
+      cantidad = parseFloat(matchGramo[1].replace(',', '.')) || 1;
+      if (matchGramo[2] === 'kg') enKg = true;
+      else enGramos = true;
+    } else if (matchCantInicio) {
+      cantidad = parseFloat(matchCantInicio[1].replace(',', '.')) || 1;
+    }
+
+    // Limpiar medidas como "8mm" o "10 mm" y números sueltos para buscar solo la palabra clave del material
+    const palabraClave = pNorm
+      .replace(/\d+(?:[.,]\d+)?\s*(g|gr|gramos|kg|mm|cm|m|unid|pares|par)\b/g, '')
+      .replace(/^\d+(?:[.,]\d+)?\s*x?\s*/, '')
+      .trim();
+
+    if (!palabraClave) continue;
+
+    // Buscar coincidencia en Almacén con sinónimos flexibles
+    let matEncontrado = materiales.find(m => normalizar(m.nombre).includes(palabraClave) || palabraClave.includes(normalizar(m.nombre)));
+
+    if (!matEncontrado) {
+      if (palabraClave.includes('ojo')) {
+        matEncontrado = materiales.find(m => normalizar(m.nombre).includes('ojo') || (normalizar(m.categoria) === 'accesorios' && normalizar(m.nombre).includes('seguridad')));
+      } else if (palabraClave.includes('llavero') || palabraClave.includes('argolla') || palabraClave.includes('mosqueton')) {
+        matEncontrado = materiales.find(m => normalizar(m.nombre).includes('llavero') || normalizar(m.nombre).includes('argolla') || normalizar(m.nombre).includes('mosqueton'));
+      } else if (palabraClave.includes('napa') || palabraClave.includes('relleno')) {
+        matEncontrado = materiales.find(m => normalizar(m.categoria) === 'relleno' || normalizar(m.nombre).includes('napa') || normalizar(m.nombre).includes('relleno'));
+      } else if (palabraClave.includes('hilo') || palabraClave.includes('lana') || palabraClave.includes('algodon')) {
+        matEncontrado = materiales.find(m => normalizar(m.categoria) === 'hilos' || normalizar(m.nombre).includes('hilo') || normalizar(m.nombre).includes('kotony') || normalizar(m.nombre).includes('silvia'));
+      }
+    }
+
+    if (matEncontrado) {
+      const unidadMat = normalizar(matEncontrado.unidad || 'unid');
+      let cantidadEnUnidadAlmacen = cantidad;
+
+      // Convertir gramos a kg si el almacén guarda ese material en kg
+      if (enGramos && unidadMat === 'kg') {
+        cantidadEnUnidadAlmacen = cantidad / 1000;
+      } else if (enKg && (unidadMat === 'g' || unidadMat === 'gr')) {
+        cantidadEnUnidadAlmacen = cantidad * 1000;
       }
 
-      // Buscar si el pedido tiene un proyecto vinculado
-      const proy = proyectos.find(pr => pr.id === ped.proyectoId || pr.nombre.toLowerCase() === ped.articulo.toLowerCase());
+      const costoUnitario = Number(matEncontrado.costo) || 0;
+      const subtotalCosto = cantidadEnUnidadAlmacen * costoUnitario;
 
-      if (!proy || !proy.materiales) {
-        // Si no tiene receta detallada, hacer un descuento estándar de taller
-        if (confirm(`El diseño "${ped.articulo}" no tiene receta exacta vinculada. ¿Deseas descontar insumos estándar de amigurumi (35g hilo base, 25g napa, 1 kit empaque)?`)) {
-          await descontarInsumosEstandar();
-          await updateDoc(doc(db, "pedidos", pedidoId), { insumosDescontados: true });
-          alert('✓ Insumos estándar descontados del almacén.');
-        }
-        return;
-      }
+      resultados.push({
+        material: matEncontrado,
+        cantidadDescontar: cantidadEnUnidadAlmacen,
+        costoCalculado: subtotalCosto
+      });
+    }
+  }
 
-      if (confirm(`¿Confirmas descontar de almacén los materiales para "${ped.articulo}"?`)) {
-        // Descontar buscando coincidencias en almacén según el texto de materiales
-        let descontadosContador = 0;
-        const textoMat = proy.materiales.toLowerCase();
+  return resultados;
+};
 
-        for (const mat of materiales) {
-          const nom = mat.nombre.toLowerCase();
-          if (textoMat.includes(nom) || (mat.categoria === 'relleno' && textoMat.includes('napa')) || (mat.categoria === 'accesorios' && textoMat.includes('ojos') && nom.includes('ojos'))) {
-            let cantRestar = (mat.unidad === 'g' ? 30 : 1);
-            const nuevoStock = Math.max(0, parseFloat((mat.stock - cantRestar).toFixed(2)));
-            await updateDoc(doc(db, "materiales", mat.id), { stock: nuevoStock });
-            descontadosContador++;
-          }
-        }
+// Auto-calcular Costo Base en el modal de Patrones al escribir materiales
+document.addEventListener('input', (e) => {
+  if (e.target && e.target.id === 'p-materiales') {
+    const costoInput = document.getElementById('p-costo');
+    if (!costoInput) return;
+    const desglose = window.parsearRecetaMateriales(e.target.value);
+    if (desglose.length > 0) {
+      const total = desglose.reduce((acc, item) => acc + item.costoCalculado, 0);
+      costoInput.value = total.toFixed(2);
+    }
+  }
+});
 
-        await updateDoc(doc(db, "pedidos", pedidoId), { insumosDescontados: true });
-        alert(`✓ Se actualizaron ${descontadosContador} insumo(s) en tu almacén.`);
-      }
-    };
+// ==========================================
+// DESCUENTO AUTOMÁTICO DE MATERIALES (RECETA)
+// ==========================================
+window.descontarInsumosDePedido = async (pedidoId) => {
+  const ped = pedidos.find(p => p.id === pedidoId);
+  if (!ped) return;
+  if (ped.insumosDescontados) {
+    alert('Los materiales de este pedido ya fueron descontados previamente.');
+    return;
+  }
+
+  // Reunir recetas de todos los ítems del set (o del proyecto principal / notas)
+  const items = Array.isArray(ped.items) && ped.items.length > 0
+    ? ped.items
+    : [{ proyectoId: ped.proyectoId, nombre: ped.articulo, cantidad: 1, materiales: '' }];
+
+  const acumuladorDescuentos = new Map();
+
+  for (const item of items) {
+    const proy = proyectos.find(pr => pr.id === item.proyectoId || pr.nombre.toLowerCase() === (item.nombre || '').toLowerCase());
+    const textoReceta = item.materiales || proy?.materiales || '';
+    if (!textoReceta) continue;
+
+    const parsed = window.parsearRecetaMateriales(textoReceta);
+    const mult = Number(item.cantidad) || 1;
+
+    for (const reg of parsed) {
+      const prev = acumuladorDescuentos.get(reg.material.id) || { material: reg.material, total: 0 };
+      prev.total += reg.cantidadDescontar * mult;
+      acumuladorDescuentos.set(reg.material.id, prev);
+    }
+  }
+
+  // Si no hubo recetas en los ítems pero sí escribiste algo en Notas de Taller, intentar leer de ahí
+  if (acumuladorDescuentos.size === 0 && ped.notas) {
+    const parsedNotas = window.parsearRecetaMateriales(ped.notas);
+    for (const reg of parsedNotas) {
+      const prev = acumuladorDescuentos.get(reg.material.id) || { material: reg.material, total: 0 };
+      prev.total += reg.cantidadDescontar;
+      acumuladorDescuentos.set(reg.material.id, prev);
+    }
+  }
+
+  if (acumuladorDescuentos.size === 0) {
+    if (confirm(`El diseño "${ped.articulo}" no tiene receta exacta vinculada. ¿Deseas descontar insumos estándar de amigurumi (25g relleno + empaques)?`)) {
+      await descontarInsumosEstandar();
+      await updateDoc(doc(db, "pedidos", pedidoId), { insumosDescontados: true });
+      alert('✓ Insumos estándar descontados del almacén.');
+    }
+    return;
+  }
+
+  const resumenLista = Array.from(acumuladorDescuentos.values())
+    .map(x => `• ${x.material.nombre}: -${parseFloat(x.total.toFixed(3))} ${x.material.unidad || 'unid'}`)
+    .join('\n');
+
+  if (confirm(`¿Confirmas descontar del almacén los siguientes insumos para "${ped.articulo}"?\n\n${resumenLista}`)) {
+    for (const { material, total } of acumuladorDescuentos.values()) {
+      const nuevoStock = Math.max(0, parseFloat((material.stock - total).toFixed(3)));
+      await updateDoc(doc(db, "materiales", material.id), { stock: nuevoStock });
+    }
+
+    await updateDoc(doc(db, "pedidos", pedidoId), { insumosDescontados: true });
+    alert(`✓ Se actualizaron ${acumuladorDescuentos.size} insumo(s) en tu almacén.`);
+  }
+};
 
     async function descontarInsumosEstandar() {
       for (const mat of materiales) {
@@ -3048,39 +3208,74 @@ window.guardarProyecto = async (e) => {
   }
 };
 
+window.actualizarModoEstimadorCategoria = () => {
+  const cat = document.getElementById('est-categoria')?.value || 'amigurumi';
+  const lbl = document.getElementById('lbl-est-medida');
+  const inp = document.getElementById('est-altura');
+  const presetsBox = document.getElementById('est-presets-box');
+
+  if (cat === 'amigurumi') {
+    if (lbl) lbl.innerText = 'Altura (cm)';
+    if (inp && Number(inp.value) > 60) inp.value = 15;
+    if (presetsBox) presetsBox.classList.add('hidden');
+  } else {
+    if (lbl) lbl.innerText = 'Peso neto estimado (g)';
+    if (inp && Number(inp.value) <= 30) inp.value = (cat === 'prenda' ? 260 : 80);
+    if (presetsBox) presetsBox.classList.remove('hidden');
+  }
+  previsualizarEstimado();
+};
+
+window.aplicarPresetEstimador = (tipo) => {
+  const presets = {
+    zapatitos: { cat: 'accesorio', gramos: 50, detalle: 'base' },
+    gorrito:   { cat: 'accesorio', gramos: 95, detalle: 'base' },
+    totebag:   { cat: 'prenda',    gramos: 260, detalle: 'base' },
+    top:       { cat: 'prenda',    gramos: 150, detalle: 'detallado' },
+    cardigan:  { cat: 'prenda',    gramos: 520, detalle: 'base' }
+  };
+  const p = presets[tipo];
+  if (!p) return;
+  const catSel = document.getElementById('est-categoria');
+  const inp = document.getElementById('est-altura');
+  const detSel = document.getElementById('est-detalle');
+  if (catSel) catSel.value = p.cat;
+  actualizarModoEstimadorCategoria();
+  if (inp) inp.value = p.gramos;
+  if (detSel) detSel.value = p.detalle;
+  previsualizarEstimado();
+};
+
 window.calcularValoresEstimados = () => {
-  const h = Number(document.getElementById('est-altura')?.value) || 0;
+  const cat = document.getElementById('est-categoria')?.value || 'amigurumi';
+  const medida = Number(document.getElementById('est-altura')?.value) || 0;
   const grosor = document.getElementById('est-grosor')?.value || '1hebra';
   const detalle = document.getElementById('est-detalle')?.value || 'base';
 
-  // 1. Gramos base (1 hebra: 0.22 * h^2)
-  let hiloBase = 0.22 * (h * h);
+  let hiloBase = cat === 'amigurumi' ? (0.22 * (medida * medida)) : medida;
+  let napaBase = cat === 'amigurumi' ? (hiloBase * 0.60) : 0;
 
-  // 2. Multiplicador de grosor / técnica
   if (grosor === 'doble') hiloBase *= 1.45;
   else if (grosor === 'chenille') hiloBase *= 1.6;
 
-  // 3. Napa = 60% del hilo estimado
-  let napaBase = hiloBase * 0.60;
-
-  // 4. Multiplicador por nivel de detalle (+25%)
   if (detalle === 'detallado') {
     hiloBase *= 1.25;
-    napaBase *= 1.25;
+    if (cat === 'amigurumi') napaBase *= 1.25;
   }
 
-  // 5. Margen de seguridad final (+15%) redondeado a enteros
   const hiloFinal = Math.round(hiloBase * 1.15);
-  const napaFinal = Math.round(napaBase * 1.15);
+  const napaFinal = cat === 'amigurumi' ? Math.round(napaBase * 1.15) : 0;
 
-  return { hiloFinal, napaFinal };
+  return { hiloFinal, napaFinal, cat };
 };
 
 window.previsualizarEstimado = () => {
-  const { hiloFinal, napaFinal } = calcularValoresEstimados();
+  const { hiloFinal, napaFinal, cat } = calcularValoresEstimados();
   const preview = document.getElementById('est-preview-texto');
   if (preview) {
-    preview.innerText = `Estimado: ${hiloFinal}g hilo • ${napaFinal}g napa`;
+    preview.innerText = cat === 'amigurumi'
+      ? `Estimado: ${hiloFinal}g hilo • ${napaFinal}g napa`
+      : `Estimado: ${hiloFinal}g hilo neto (sin relleno)`;
   }
 };
 
