@@ -3361,9 +3361,46 @@ window.guardarCotizacionEnPatrones = () => {
 
    let itemsVentaActual = [];
 
-window.abrirModalVenta = () => {
+let ventaEditandoId = null;
+
+window.abrirModalVenta = (id = null) => {
+  ventaEditandoId = id;
   document.getElementById('form-venta').reset();
   itemsVentaActual = [];
+
+  if (id) {
+    const v = ventas.find(x => x.id === id);
+    if (v) {
+      if (Array.isArray(v.items) && v.items.length > 0) {
+        itemsVentaActual = v.items.map(i => ({ ...i }));
+      } else if (v.nombreArticulo) {
+        const cant = Number(v.cantidad) || 1;
+        const monto = Number(v.monto) || 0;
+        const costoBase = Number(v.costoBase ?? v.capital ?? (monto * 0.25));
+        itemsVentaActual = [{
+          proyectoId: v.proyectoId || '',
+          nombre: v.nombreArticulo,
+          cantidad: cant,
+          precioUnit: monto / cant,
+          costoUnit: costoBase / cant,
+          subtotal: monto
+        }];
+      }
+
+      renderizarListaItemsVenta();
+      if (document.getElementById('v-fecha')) document.getElementById('v-fecha').value = v.fecha || new Date().toISOString().split('T')[0];
+      if (document.getElementById('v-cliente')) document.getElementById('v-cliente').value = v.cliente || '';
+      if (document.getElementById('v-canal')) document.getElementById('v-canal').value = v.canal || 'Conocido';
+      if (document.getElementById('v-pack-tipo')) document.getElementById('v-pack-tipo').value = 'manual';
+      if (document.getElementById('v-packaging')) document.getElementById('v-packaging').value = Number(v.packaging) || 0;
+      if (document.getElementById('v-descuento')) document.getElementById('v-descuento').value = Number(v.descuentoSet) || 0;
+      if (document.getElementById('v-monto')) document.getElementById('v-monto').value = Number(v.monto) || 0;
+
+      document.getElementById('modal-venta').classList.remove('hidden');
+      return;
+    }
+  }
+
   renderizarListaItemsVenta();
   if (document.getElementById('v-pack-tipo')) document.getElementById('v-pack-tipo').value = 'auto';
   if (document.getElementById('v-packaging')) document.getElementById('v-packaging').value = '0';
@@ -3470,7 +3507,7 @@ window.guardarVenta = async (e) => {
 
   const packaging = Number(document.getElementById('v-packaging')?.value) || 0;
   const costoMateriales = itemsVentaActual.reduce((acc, i) => acc + (i.costoUnit * i.cantidad), 0);
-  const capitalTotal = costoMateriales + packaging;
+  const capitalTotal = Number((costoMateriales + packaging).toFixed(2));
   const resumenArticulo = itemsVentaActual.map(i => `${i.cantidad}x ${i.nombre}`).join(', ');
 
   const venta = {
@@ -3478,6 +3515,7 @@ window.guardarVenta = async (e) => {
     nombreArticulo: resumenArticulo,
     items: itemsVentaActual,
     costoBase: capitalTotal,
+    capital: capitalTotal,
     cantidad: 1,
     packaging,
     descuentoSet: Number(document.getElementById('v-descuento')?.value) || 0,
@@ -3487,11 +3525,17 @@ window.guardarVenta = async (e) => {
     monto: Number(document.getElementById('v-monto').value) || 0
   };
 
-  await addDoc(collection(db, "ventas"), venta);
+  if (ventaEditandoId) {
+    await updateDoc(doc(db, "ventas", ventaEditandoId), venta);
+  } else {
+    await addDoc(collection(db, "ventas"), venta);
+  }
+
+  ventaEditandoId = null;
   itemsVentaActual = [];
   cerrarModal('modal-venta');
 };
-
+    
     window.borrarVenta = async (id) => {
       if (confirm('¿Eliminar venta?')) await deleteDoc(doc(db, "ventas", id));
     };
@@ -3542,8 +3586,11 @@ window.guardarVenta = async (e) => {
         <td class="p-3 font-extrabold text-morado dark:text-mostaza">S/ ${montoTotal.toFixed(2)}</td>
         <td class="p-3 font-bold text-amber-600 dark:text-amber-400">S/ ${capital.toFixed(2)}</td>
         <td class="p-3 font-extrabold text-emerald-600 dark:text-lime-400">S/ ${ganancia.toFixed(2)}</td>
-        <td class="p-3 text-center">
-          <button onclick="borrarVenta('${v.id}')" class="text-stone-300 hover:text-rose-500"><i class="fa-regular fa-trash-can"></i></button>
+       <td class="p-3 text-center">
+          <div class="inline-flex items-center gap-2.5">
+            <button onclick="abrirModalVenta('${v.id}')" class="text-stone-400 hover:text-morado dark:hover:text-rana transition-colors" title="Editar venta"><i class="fa-regular fa-pen-to-square"></i></button>
+            <button onclick="borrarVenta('${v.id}')" class="text-stone-300 hover:text-rose-500 transition-colors" title="Eliminar venta"><i class="fa-regular fa-trash-can"></i></button>
+          </div>
         </td>
       </tr>
     `;
